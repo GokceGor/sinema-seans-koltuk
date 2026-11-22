@@ -3,6 +3,7 @@
 const path = require('path');
 const express = require('express');
 const pool = require('./config/db');
+const authRoutes = require('./routes/auth.routes');   // YENİ (1)
 
 const app = express();
 
@@ -19,7 +20,10 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-// Tanımsız API yolları -> 404
+// Rotalar
+app.use('/api/auth', authRoutes);                     // YENİ (2)
+
+// Tanımsız API yolları -> 404  (rotalardan SONRA gelmeli)
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Kaynak bulunamadı' });
 });
