@@ -7,8 +7,8 @@ const authRoutes = require('./routes/auth.routes');
 const movieRoutes = require('./routes/movies.routes');
 const hallRoutes = require('./routes/halls.routes');
 const screeningRoutes = require('./routes/screenings.routes');
-
 const app = express();
+const reservationRoutes = require('./routes/reservations.routes');
 
 app.use(express.json({ limit: '10kb' }));                       // JSON gövdeleri okur, çok büyükleri reddeder
 app.use(express.static(path.join(__dirname, '..', 'public')));  // ön yüz dosyaları (sonra eklenecek)
@@ -27,6 +27,7 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/auth', authRoutes);                     
 app.use('/api/movies', movieRoutes);
 app.use('/api/halls', hallRoutes);
+app.use('/api/reservations', reservationRoutes);
 app.use('/api/screenings', screeningRoutes);
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Kaynak bulunamadı' });
