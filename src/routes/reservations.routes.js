@@ -104,5 +104,46 @@ router.post(
     res.status(201).json(await findReservation(reservationId));
   })
 );
+// GET /api/reservations/me  ->  giriş yapan kullanıcının rezervasyonları
+router.get(
+  '/me',
+  asyncHandler(async (req, res) => {
+    const [rows] = await pool.execute(
+      `${SELECT_RESERVATION} WHERE r.user_id = ? ${GROUP_BY} ORDER BY s.starts_at DESC`,
+      [req.user.id]
+    );
+    res.json(rows);
+  })
+);
 
+// DELETE /api/reservations/:id  ->  204 / 400 / 403 / 404
+// Kullanıcı yalnızca KENDİ rezervasyonunu iptal edebilir; admin hepsini.
+router.delete(
+  '/:id',
+  [param('id').isInt({ min: 1 }).withMessage('Geçersiz rezervasyon id')],
+  validate,
+  asyncHandler(async (req, res) => {
+    const [rows] = await pool.execute(
+      `SELECT r.id, r.user_id, s.starts_at > NOW() AS upcoming
+         FROM reservations r
+         JOIN screenings s ON s.id = r.screening_id
+        WHERE r.id = ?`,
+      [req.params.id]
+    );
+    const reservation = rows[0];
+    if (!reservation) return res.status(404).json({ error: 'Rezervasyon bulunamadı' });
+
+    // Sahiplik kontrolü: başkasının rezervasyonunu silmeye çalışan normal kullanıcı -> 403
+    if (req.user.role !== 'admin' && reservation.user_id !== req.user.id) {
+      return res.status(403).json({ error: 'Bu rezervasyon size ait değil' });
+    }
+    if (!reservation.upcoming) {
+      return res.status(400).json({ error: 'Başlamış bir seansın rezervasyonu iptal edilemez' });
+    }
+
+    // reservation_seats kayıtları ON DELETE CASCADE ile otomatik silinir, koltuklar boşa çıkar
+    await pool.execute('DELETE FROM reservations WHERE id = ?', [reservation.id]);
+    res.status(204).send();
+  })
+);
 module.exports = router;
