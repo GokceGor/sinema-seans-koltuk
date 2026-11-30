@@ -106,7 +106,33 @@ router.get(
     res.json(screening);
   })
 );
+// GET /api/screenings/:id/seats  ->  koltuk haritası (her koltuk için dolu/boş)
+router.get(
+  '/:id/seats',
+  [idRule],
+  validate,
+  asyncHandler(async (req, res) => {
+    const screening = await findScreening(req.params.id);
+    if (!screening) return res.status(404).json({ error: 'Seans bulunamadı' });
 
+    // Salonun TÜM koltukları + LEFT JOIN ile bu seansta alınmış olanlar.
+    // Eşleşme yoksa rs.id NULL gelir -> koltuk boş.
+    const [seats] = await pool.execute(
+      `SELECT st.id, st.row_label, st.seat_number, (rs.id IS NOT NULL) AS taken
+         FROM seats st
+         LEFT JOIN reservation_seats rs
+                ON rs.seat_id = st.id AND rs.screening_id = ?
+        WHERE st.hall_id = ?
+        ORDER BY st.row_label, st.seat_number`,
+      [screening.id, screening.hall_id]
+    );
+
+    res.json({
+      screening,
+      seats: seats.map((s) => ({ ...s, taken: Boolean(s.taken) }))
+    });
+  })
+);
 // POST /api/screenings  (admin)  ->  201 Created
 router.post(
   '/',
