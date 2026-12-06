@@ -1,7 +1,7 @@
 {
   "name": "sinema-seans-koltuk",
   "version": "1.0.0",
-  "description": "",
+  "description": "Sinema seans ve koltuk seçimi web uygulaması (BMB315 dönem ödevi)",
   "main": "src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
