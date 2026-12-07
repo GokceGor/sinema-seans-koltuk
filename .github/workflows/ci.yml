@@ -1,0 +1,52 @@
+# Sürekli Entegrasyon (CI): main dalına her push'ta ve her pull request'te
+# GitHub kendi sunucusunda MySQL'i başlatır, bağımlılıkları kurar ve testleri çalıştırır.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # Testler için geçici bir MySQL 8.4 sunucusu (iş bitince silinir)
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    # .env dosyası GitHub'a gönderilmediği için ayarları burada veriyoruz.
+    # Bunlar yalnızca bu geçici test ortamına ait, gerçek şifreler değil.
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      TEST_DB_NAME: sinema_test
+      JWT_SECRET: ci-test-anahtari
+
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Testleri çalıştır
+        run: npm test
