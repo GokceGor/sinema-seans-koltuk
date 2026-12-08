@@ -1,26 +1,29 @@
-// İlk yönetici hesabını oluşturur. Kayıt ekranı herkesi 'user' yaptığı için
-// admini bu betikle ekliyoruz.  Çalıştırma: npm run seed
+// Örnek kullanıcıları oluşturur: bir yönetici + bir üye.
+// Kayıt ekranı herkesi 'user' yaptığı için ilk admini bu betikle ekliyoruz.
+// Çalıştırma: npm run seed  (tekrar çalıştırmak güvenli: varsa şifre ve rol güncellenir)
 require('dotenv').config();                 // .env, pool'dan ÖNCE yüklenmeli
 const bcrypt = require('bcrypt');
 const pool = require('../src/config/db');
 
-async function main() {
-  const email = process.env.ADMIN_EMAIL;
-  const password = process.env.ADMIN_PASSWORD;
-  if (!email || !password) {
-    throw new Error('.env içinde ADMIN_EMAIL ve ADMIN_PASSWORD tanımlayın');
-  }
-
+async function upsertUser(fullName, email, password, role) {
   const hash = await bcrypt.hash(password, 10);
-
-  // Varsa günceller, yoksa ekler: betik kaç kez çalışırsa çalışsın tek admin olur
   await pool.execute(
     `INSERT INTO users (full_name, email, password_hash, role)
-     VALUES (?, ?, ?, 'admin')
-     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), role = 'admin'`,
-    ['Sistem Yöneticisi', email, hash]
+     VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), role = VALUES(role)`,
+    [fullName, email, hash, role]
   );
-  console.log(`Admin hazır: ${email}`);
+  console.log(`${role === 'admin' ? 'Yönetici' : 'Üye'} hazır: ${email}`);
+}
+
+async function main() {
+  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+    throw new Error('.env içinde ADMIN_EMAIL ve ADMIN_PASSWORD tanımlayın');
+  }
+  await upsertUser('Sistem Yöneticisi', ADMIN_EMAIL, ADMIN_PASSWORD, 'admin');
+  // Demo için örnek üye (README'deki örnek kullanıcı bilgileri)
+  await upsertUser('Örnek Üye', 'uye@sinema.local', 'Uye12345', 'user');
 }
 
 main()
