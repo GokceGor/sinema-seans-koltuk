@@ -1,0 +1,207 @@
+/* ===== Tema değişkenleri (renkleri tek yerden yönetmek için) ===== */
+/* Soft, açık tema: beyaz zemin + bebek mavisi (#89CFF0) vurgu */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f9fd;        /* çok açık mavi: sekmeler, hover */
+  --border: #e2eef6;
+  --text: #24323d;
+  --muted: #6b7d8b;
+
+  --accent: #89cff0;           /* ana renk */
+  --accent-hover: #72c3ea;
+  --accent-soft: #e9f6fd;      /* ana rengin çok açık tonu */
+  --accent-strong: #2b8fc0;    /* beyaz üstünde okunur koyu mavi (logo, bağlantı) */
+  --accent-ink: #0f4a66;       /* mavi buton üstündeki yazı rengi */
+
+  --success: #3fae7a;
+  --danger: #e0707a;
+
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(137, 207, 240, 0.18);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--accent-strong); }
+img { max-width: 100%; display: block; }
+
+.container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+main { flex: 1; padding-block: 2.5rem; }
+
+/* ===== Üst menü ===== */
+.site-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+  flex-wrap: wrap;
+}
+.logo { font-weight: 800; font-size: 1.3rem; text-decoration: none; color: var(--text); }
+.logo span { color: var(--accent-strong); }
+
+.nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+.nav a,
+.nav .link {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.nav a:hover,
+.nav .link:hover { color: var(--accent-ink); background: var(--surface-2); }
+.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent-soft); font-weight: 600; }
+.nav .user { color: var(--muted); font-size: 0.9rem; padding-inline: 0.5rem; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.badge.admin { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+/* ===== Yazı ===== */
+h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1rem; font-weight: 700; }
+h2 { font-size: 1.25rem; margin: 0 0 0.75rem; font-weight: 600; }
+.muted { color: var(--muted); }
+
+/* ===== Kart ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+/* ===== Formlar ===== */
+.form { display: grid; gap: 1rem; }
+.field { display: grid; gap: 0.35rem; }
+label { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+input, select, textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #f9fcfe;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(137, 207, 240, 0.35);
+}
+.hint { font-size: 0.85rem; color: var(--muted); }
+
+/* ===== Butonlar ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+.btn:hover { background: var(--accent-hover); box-shadow: 0 4px 14px rgba(137, 207, 240, 0.45); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+.btn.secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+.btn.secondary:hover { background: var(--accent-soft); box-shadow: none; }
+.btn.danger { background: #fff; border-color: #f2c4c8; color: #b4434d; }
+.btn.danger:hover { background: #fdeef0; box-shadow: none; }
+.btn.small { padding: 0.35rem 0.75rem; font-size: 0.875rem; border-radius: 10px; }
+
+/* ===== Uyarı mesajları ===== */
+.alert { padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid; font-size: 0.95rem; }
+.alert:empty { display: none; }
+.alert.error { border-color: #f5cdd1; background: #fdf1f2; color: #a8343f; }
+.alert.success { border-color: #c4e8d4; background: #eef9f3; color: #246b48; }
+.alert ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+
+/* ===== Giriş / kayıt sayfası ===== */
+.auth-wrap { max-width: 420px; margin-inline: auto; display: grid; gap: 1rem; }
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 0.3rem;
+}
+.tabs button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 0.55rem;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.tabs button[aria-selected="true"] {
+  background: #fff;
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(137, 207, 240, 0.25);
+}
+
+/* ===== Alt bilgi ===== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1.25rem 0;
+  text-align: center;
+  background: var(--surface-2);
+}
+
+/* ===== Yardımcı sınıflar ===== */
+.center { text-align: center; }
+[hidden] { display: none !important; }
+
+/* ===== Mobil (duyarlı tasarım) ===== */
+@media (max-width: 600px) {
+  main { padding-block: 1.5rem; }
+  .card { padding: 1.25rem; }
+  .site-header .container { justify-content: center; padding-block: 0.5rem; }
+}
