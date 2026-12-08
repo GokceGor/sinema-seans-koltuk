@@ -429,3 +429,28 @@ main > .alert { margin-bottom: 1rem; }
   .ticket-side { justify-items: start; text-align: left; grid-auto-flow: column; justify-content: space-between; align-items: center; }
 }
 
+/* ===== Yönetim paneli ===== */
+.admin-tabs { max-width: 480px; grid-template-columns: repeat(3, 1fr); margin-bottom: 1.25rem; }
+.admin-grid { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+.admin-grid > * { min-width: 0; }
+.admin-grid h2 { margin-bottom: 0.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.form-actions { display: flex; gap: 0.5rem; }
+textarea { resize: vertical; }
+select:disabled { opacity: 0.7; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tbody tr:hover { background: var(--surface-2); }
+.actions { display: flex; gap: 0.4rem; justify-content: flex-end; }
+.cell-movie { display: flex; align-items: center; gap: 0.75rem; }
+.cell-movie .poster { width: 34px; flex: none; border-radius: 6px; font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .admin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yönetim · Sinema</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Yönetim Paneli</h1>
+
+    <div class="tabs admin-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="movies" aria-selected="true">Filmler</button>
+      <button type="button" role="tab" data-tab="halls" aria-selected="false">Salonlar</button>
+      <button type="button" role="tab" data-tab="screenings" aria-selected="false">Seanslar</button>
+    </div>
+
+    <div id="message" class="alert" role="alert" aria-live="polite"></div>
+
+    <!-- ===== FİLMLER ===== -->
+    <section id="tab-movies" class="admin-grid" role="tabpanel" aria-label="Filmler">
+      <form id="movie-form" class="card form">
+        <h2 id="movie-form-title">Yeni film ekle</h2>
+        <div class="field">
+          <label for="m-title">Film adı *</label>
+          <input id="m-title" name="title" maxlength="200" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="m-genre">Tür</label>
+            <select id="m-genre" name="genre">
+              <option value="">Seçiniz</option>
+              <option>Aksiyon</option><option>Animasyon</option><option>Bilim Kurgu</option>
+              <option>Biyografi</option><option>Dram</option><option>Gerilim</option>
+              <option>Komedi</option><option>Korku</option><option>Suç</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-duration">Süre (dk) *</label>
+            <input id="m-duration" name="duration_min" type="number" min="1" max="600" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="m-year">Yıl</label>
+            <input id="m-year" name="release_year" type="number" min="1888" max="2100">
+          </div>
+          <div class="field">
+            <label for="m-poster">Afiş adresi</label>
+            <input id="m-poster" name="poster_url" maxlength="500" placeholder="/img/posters/...">
+          </div>
+        </div>
+        <div class="field">
+          <label for="m-desc">Açıklama</label>
+          <textarea id="m-desc" name="description" rows="3" maxlength="2000"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Kaydet</button>
+          <button class="btn secondary" type="button" data-cancel hidden>Vazgeç</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Filmler</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Film</th><th>Tür</th><th>Süre</th><th>Yıl</th><th></th></tr></thead>
+            <tbody id="movie-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SALONLAR ===== -->
+    <section id="tab-halls" class="admin-grid" role="tabpanel" aria-label="Salonlar" hidden>
+      <form id="hall-form" class="card form">
+        <h2>Yeni salon ekle</h2>
+        <div class="field">
+          <label for="h-name">Salon adı *</label>
+          <input id="h-name" name="name" maxlength="50" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="h-rows">Sıra sayısı *</label>
+            <input id="h-rows" name="row_count" type="number" min="1" max="26" required>
+          </div>
+          <div class="field">
+            <label for="h-seats">Sıradaki koltuk *</label>
+            <input id="h-seats" name="seats_per_row" type="number" min="1" max="30" required>
+          </div>
+        </div>
+        <p class="hint">Koltuklar (A1, A2, ...) otomatik oluşturulur.</p>
+        <div class="form-actions"><button class="btn" type="submit">Ekle</button></div>
+      </form>
+
+      <div class="card">
+        <h2>Salonlar</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Salon</th><th>Düzen</th><th>Koltuk</th></tr></thead>
+            <tbody id="hall-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEANSLAR ===== -->
+    <section id="tab-screenings" class="admin-grid" role="tabpanel" aria-label="Seanslar" hidden>
+      <form id="screening-form" class="card form">
+        <h2 id="screening-form-title">Yeni seans ekle</h2>
+        <div class="field">
+          <label for="s-movie">Film *</label>
+          <select id="s-movie" name="movie_id" required></select>
+        </div>
+        <div class="field">
+          <label for="s-hall">Salon *</label>
+          <select id="s-hall" name="hall_id" required></select>
+        </div>
+        <div class="field">
+          <label for="s-start">Başlangıç *</label>
+          <input id="s-start" name="starts_at" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="s-price">Fiyat (₺) *</label>
+          <input id="s-price" name="price" type="number" min="0" max="10000" step="0.01" required>
+        </div>
+        <p class="hint">Aynı salonda süreleri çakışan seans eklenemez.</p>
+        <div class="form-actions">
+          <button class="btn" type="submit">Kaydet</button>
+          <button class="btn secondary" type="button" data-cancel hidden>Vazgeç</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Yaklaşan seanslar</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarih</th><th>Film</th><th>Salon</th><th>Fiyat</th><th></th></tr></thead>
+            <tbody id="screening-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BMB315 Web Programlama · Sinema Seans ve Koltuk Seçimi</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
