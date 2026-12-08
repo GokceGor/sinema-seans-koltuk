@@ -336,3 +336,96 @@ input:focus, select:focus, textarea:focus {
   .movie-detail .poster { max-width: 180px; font-size: 4rem; }
   .screening-days { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 }
+/* ===== Koltuk seçimi ===== */
+.booking { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+.booking > * { min-width: 0; }          /* grid içeriği taşmasın, plan kendi içinde kaysın */
+main > .alert { margin-bottom: 1rem; }
+.seat-card h1 { margin-bottom: 0.25rem; }
+
+.screen {
+  margin: 1.5rem auto 2rem;
+  width: 80%;
+  padding-top: 0.6rem;
+  border-top: 6px solid var(--accent);
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--muted);
+  box-shadow: 0 -10px 24px -8px rgba(137, 207, 240, 0.7);
+}
+
+.seat-map { display: grid; gap: 0.5rem; justify-content: safe center; overflow-x: auto; padding-bottom: 0.5rem; }
+.seat-row { display: flex; align-items: center; gap: 0.35rem; }
+.row-label { width: 1.25rem; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+.seat {
+  width: 32px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px 9px 5px 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+.seat:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+.seat:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.seat.selected,
+.seat.selected:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.seat.taken { background: #e6eaee; border-color: #e6eaee; color: #b9c2cb; cursor: not-allowed; }
+.seat.aisle { margin-right: 1.1rem; }   /* ortadaki koridor */
+.seat.demo { display: inline-block; width: 22px; height: 20px; cursor: default; vertical-align: middle; }
+
+.legend { display: flex; justify-content: center; gap: 1.5rem; list-style: none; padding: 0; margin: 1.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+
+.summary { position: sticky; top: 90px; display: grid; gap: 0.75rem; }
+.summary h2 { margin: 0; }
+.selected-seats { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.price-lines { margin: 0; display: grid; gap: 0.4rem; }
+.price-lines div { display: flex; justify-content: space-between; }
+.price-lines dt { color: var(--muted); }
+.price-lines dd { margin: 0; font-weight: 600; }
+.price-lines .total { border-top: 1px dashed var(--border); padding-top: 0.6rem; font-size: 1.1rem; }
+.price-lines .total dd { color: var(--accent-ink); }
+.btn.block { width: 100%; }
+.alert a { color: inherit; font-weight: 600; }
+
+/* ===== Rezervasyonlarım ===== */
+.ticket-list { display: grid; gap: 1rem; }
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+.ticket.past { border-left-color: var(--border); opacity: 0.7; box-shadow: none; }
+.ticket h2 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.ticket p { margin: 0.15rem 0; }
+.ticket-side { display: grid; justify-items: end; align-content: center; gap: 0.4rem; text-align: right; }
+.ticket-price { font-size: 1.25rem; font-weight: 700; color: var(--accent-ink); }
+.small { font-size: 0.85rem; }
+.empty .btn { margin-top: 0.75rem; }
+
+@media (max-width: 800px) {
+  .booking { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+@media (max-width: 600px) {
+  .seat { width: 20px; height: 22px; font-size: 0.55rem; border-radius: 6px 6px 3px 3px; }
+  .seat-row { gap: 0.15rem; }
+  .seat.aisle { margin-right: 0.5rem; }
+  .row-label { width: 1rem; font-size: 0.7rem; }
+  .ticket { flex-direction: column; }
+  .ticket-side { justify-items: start; text-align: left; grid-auto-flow: column; justify-content: space-between; align-items: center; }
+}
+

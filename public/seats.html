@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koltuk Seçimi · Sinema</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <a id="back-link" href="/" class="back-link">← Filme dön</a>
+
+    <div id="message" class="alert" role="alert" aria-live="polite"></div>
+
+    <div id="booking" class="booking" hidden>
+      <section class="card seat-card" aria-labelledby="booking-title">
+        <h1 id="booking-title"></h1>
+        <p id="booking-info" class="muted"></p>
+
+        <div class="screen" aria-hidden="true">PERDE</div>
+        <div id="seat-map" class="seat-map" role="group" aria-label="Salon oturma planı"></div>
+
+        <ul class="legend" aria-label="Renklerin anlamı">
+          <li><span class="seat demo"></span> Boş</li>
+          <li><span class="seat demo selected"></span> Seçili</li>
+          <li><span class="seat demo taken"></span> Dolu</li>
+        </ul>
+      </section>
+
+      <aside class="card summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Seçimin</h2>
+        <p id="selected-seats" class="selected-seats muted">Henüz koltuk seçmedin.</p>
+        <dl class="price-lines">
+          <div><dt>Bilet fiyatı</dt><dd id="unit-price"></dd></div>
+          <div><dt>Koltuk sayısı</dt><dd id="seat-count">0</dd></div>
+          <div class="total"><dt>Toplam</dt><dd id="total-price">₺0,00</dd></div>
+        </dl>
+        <button id="reserve-btn" class="btn block" type="button" disabled>Rezervasyon yap</button>
+        <p class="hint">Tek seferde en fazla 10 koltuk seçebilirsin.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BMB315 Web Programlama · Sinema Seans ve Koltuk Seçimi</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/seats.js"></script>
+</body>
+</html>
