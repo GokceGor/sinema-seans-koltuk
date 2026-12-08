@@ -36,7 +36,20 @@ describe('Filmler (/api/movies)', () => {
       .send({ title: 'Yetkisiz Film', duration_min: 90 });
     expect(res.status).toBe(403);
   });
+  test('afiş adresi: site içi yol kabul edilir, tehlikeli adres reddedilir (400)', async () => {
+    const ok = await request(app)
+      .post('/api/movies')
+      .set(bearer(adminToken))
+      .send({ title: 'Afişli Film', duration_min: 95, poster_url: '/img/posters/baba.svg' });
+    expect(ok.status).toBe(201);
+    expect(ok.body.poster_url).toBe('/img/posters/baba.svg');
 
+    const bad = await request(app)
+      .post('/api/movies')
+      .set(bearer(adminToken))
+      .send({ title: 'Zararlı Afiş', duration_min: 95, poster_url: 'javascript:alert(1)' });
+    expect(bad.status).toBe(400);
+  });
   test('admin film ekler (201), günceller (200) ve siler (204)', async () => {
     const created = await request(app)
       .post('/api/movies')

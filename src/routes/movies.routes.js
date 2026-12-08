@@ -19,8 +19,12 @@ const movieRules = [
   body('genre').optional({ values: 'falsy' }).trim().isLength({ max: 50 }).withMessage('Tür en fazla 50 karakter'),
   body('duration_min').isInt({ min: 1, max: 600 }).withMessage('Süre 1-600 dakika olmalı').toInt(),
   body('release_year').optional({ values: 'falsy' }).isInt({ min: 1888, max: 2100 }).withMessage('Geçersiz yıl').toInt(),
+  // Afiş: ya http(s):// ile başlayan bir adres ya da sitedeki /img/posters/ klasöründen bir resim.
+  // "javascript:..." gibi tehlikeli adresler bu kurala takılır.
   body('poster_url').optional({ values: 'falsy' }).trim()
-    .isURL({ protocols: ['http', 'https'], require_protocol: true }).withMessage('Afiş adresi http(s) ile başlamalı')
+    .isLength({ max: 500 }).withMessage('Afiş adresi en fazla 500 karakter olabilir')
+    .matches(/^(https?:\/\/\S+|\/img\/posters\/[\w-]+\.(svg|png|jpe?g|webp))$/i)
+    .withMessage('Afiş adresi http(s):// ya da /img/posters/ ile başlamalı')
 ];
 
 // YENİ: istek gövdesinden yalnızca izin verilen alanları al (fazladan gönderilen alanlar yok sayılır)
