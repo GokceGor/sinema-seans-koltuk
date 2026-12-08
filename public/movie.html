@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film · Sinema</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <a href="/" class="back-link">← Tüm filmler</a>
+
+    <div id="message" class="alert" role="alert"></div>
+
+    <article id="movie" class="movie-detail" hidden>
+      <div id="poster"></div>
+      <div>
+        <h1 id="title"></h1>
+        <div id="meta" class="meta"></div>
+        <p id="description" class="muted"></p>
+
+        <section aria-labelledby="screenings-title">
+          <h2 id="screenings-title">Seanslar</h2>
+          <div id="screenings" class="screening-days"></div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BMB315 Web Programlama · Sinema Seans ve Koltuk Seçimi</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/movie.js"></script>
+</body>
+</html>
