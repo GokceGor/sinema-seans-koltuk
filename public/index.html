@@ -11,8 +11,37 @@
   <header id="site-header"></header>
 
   <main class="container">
-    <h1>Vizyondaki Filmler</h1>
-    <p class="muted">Film listesi bir sonraki adımda eklenecek.</p>
+    <div class="page-head">
+      <div>
+        <h1>Vizyondaki Filmler</h1>
+        <p id="result-count" class="muted" aria-live="polite"></p>
+      </div>
+
+      <form id="filters" class="toolbar" role="search">
+        <label for="search" class="sr-only">Film ara</label>
+        <input id="search" name="search" type="search" placeholder="🔍 Film ara..." maxlength="100" autocomplete="off">
+
+        <label for="genre" class="sr-only">Tür</label>
+        <select id="genre" name="genre">
+          <option value="">Tüm türler</option>
+          <option>Aksiyon</option>
+          <option>Animasyon</option>
+          <option>Bilim Kurgu</option>
+          <option>Biyografi</option>
+          <option>Dram</option>
+          <option>Gerilim</option>
+          <option>Komedi</option>
+          <option>Korku</option>
+          <option>Suç</option>
+        </select>
+      </form>
+    </div>
+
+    <div id="message" class="alert" role="alert"></div>
+
+    <section id="movie-grid" class="movie-grid" aria-label="Film listesi"></section>
+
+    <nav id="pagination" class="pagination" aria-label="Sayfalama"></nav>
   </main>
 
   <footer class="site-footer">
@@ -21,5 +50,6 @@
 
   <script src="/js/api.js"></script>
   <script src="/js/ui.js"></script>
+  <script src="/js/movies.js"></script>
 </body>
 </html>

@@ -103,4 +103,12 @@ function renderHeader() {
   );
 }
 
-document.addEventListener('DOMContentLoaded', renderHeader);
+document.addEventListener('DOMContentLoaded', renderHeader); 
+// Film afişi: adres varsa resim, yoksa filmin baş harfiyle yumuşak bir kutu
+function posterFor(movie) {
+  return el('div', { class: 'poster' },
+    movie.poster_url
+      ? el('img', { src: movie.poster_url, alt: `${movie.title} afişi`, loading: 'lazy' })
+      : el('span', { 'aria-hidden': 'true' }, movie.title.charAt(0).toLocaleUpperCase('tr-TR'))
+  );
+}
